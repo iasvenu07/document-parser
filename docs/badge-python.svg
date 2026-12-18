@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="32" viewBox="0 0 158 32" role="img" aria-labelledby="title">
+  <title id="title">Python 3.11–3.13</title>
+  <rect x=".5" y=".5" width="157" height="31" rx="9" fill="#132e52" stroke="#8ac7ff" stroke-opacity=".68"/>
+  <g transform="translate(9 6)" stroke="#8ac7ff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m7 4-5 6 5 6m6-12 5 6-5 6" /><path d="m11.5 2-3 16" stroke="#ffda69"/>
+  </g>
+  <text x="36" y="21" fill="#d4eaff" font-family="Arial, Helvetica, sans-serif" textLength="111" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="700">Python 3.11–3.13</text>
+</svg>

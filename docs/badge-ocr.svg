@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="32" viewBox="0 0 112 32" role="img" aria-labelledby="title">
+  <title id="title">Local OCR</title>
+  <rect x=".5" y=".5" width="111" height="31" rx="9" fill="#402611" stroke="#ffb864" stroke-opacity=".68"/>
+  <g transform="translate(9 6)" stroke="#ffb864" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1.5 7V2h5M13.5 2h5v5m0 6v5h-5m-7 0h-5v-5M1 10h18M7 6h6M7 14h6"/>
+  </g>
+  <text x="36" y="21" fill="#ffe3bc" font-family="Arial, Helvetica, sans-serif" textLength="65" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="700">Local OCR</text>
+</svg>

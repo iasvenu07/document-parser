@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32" role="img" aria-labelledby="title">
+  <title id="title">JSON schema 1.0</title>
+  <rect x=".5" y=".5" width="119" height="31" rx="9" fill="#2e2052" stroke="#bf9aff" stroke-opacity=".68"/>
+  <g transform="translate(9 6)" stroke="#bf9aff" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 2Q4 2 4 6v1q0 3-3 3 3 0 3 3v1q0 4 3 4M13 2q3 0 3 4v1q0 3 3 3-3 0-3 3v1q0 4-3 4"/>
+  </g>
+  <text x="36" y="21" fill="#f0e3ff" font-family="Arial, Helvetica, sans-serif" textLength="73" lengthAdjust="spacingAndGlyphs" font-size="14" font-weight="700">Schema 1.0</text>
+</svg>
