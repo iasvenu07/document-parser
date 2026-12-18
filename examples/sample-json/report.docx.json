@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "format": "docx",
+  "pages": [
+    {
+      "number": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "unit": "pt",
+      "geometry": "estimated_flow"
+    },
+    {
+      "number": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "unit": "pt",
+      "geometry": "estimated_flow"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "heading",
+      "content": "Sales",
+      "page": 1,
+      "bbox": [
+        90.0,
+        72.0,
+        522.0,
+        92.0
+      ],
+      "source": "docx",
+      "parent_section": null,
+      "level": 1,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:p[1]",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "type": "paragraph",
+      "content": "Orders by region",
+      "page": 1,
+      "bbox": [
+        90.0,
+        98.0,
+        522.0,
+        111.75
+      ],
+      "source": "docx",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:p[2]",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "type": "table",
+      "content": {
+        "rows": [
+          [
+            "Results",
+            null,
+            null
+          ],
+          [
+            "Area",
+            "Units",
+            "Code"
+          ],
+          [
+            "East",
+            "14",
+            "001"
+          ]
+        ],
+        "spans": [
+          {
+            "row": 0,
+            "column": 0,
+            "row_span": 1,
+            "column_span": 3
+          }
+        ],
+        "unassigned_text": []
+      },
+      "page": 1,
+      "bbox": [
+        90.0,
+        117.75,
+        522.0,
+        177.75
+      ],
+      "source": "docx",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:tbl",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": "docx_grid",
+        "filled_fraction": 1.0,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "type": "figure",
+      "content": "Figure 1. Orders by period",
+      "page": 1,
+      "bbox": [
+        90.0,
+        183.75,
+        306.0,
+        291.75
+      ],
+      "source": "docx",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": "a1",
+      "caption_id": "e5",
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:p[3]/w:r/w:drawing",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e5",
+      "type": "caption",
+      "content": "Figure 1. Orders by period",
+      "page": 1,
+      "bbox": [
+        90.0,
+        297.75,
+        522.0,
+        311.5
+      ],
+      "source": "docx",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": "e4",
+      "anchor": "/w:document/w:body/w:p[4]",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e6",
+      "type": "heading",
+      "content": "Actions",
+      "page": 2,
+      "bbox": [
+        90.0,
+        72.0,
+        522.0,
+        92.0
+      ],
+      "source": "docx",
+      "parent_section": "e1",
+      "level": 2,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:p[6]",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    },
+    {
+      "id": "e7",
+      "type": "list_item",
+      "content": "Confirm totals",
+      "page": 2,
+      "bbox": [
+        90.0,
+        98.0,
+        522.0,
+        111.75
+      ],
+      "source": "docx",
+      "parent_section": "e6",
+      "level": 1,
+      "list_id": "list-7",
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": "/w:document/w:body/w:p[7]",
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "estimated_geometry"
+        ]
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "a1",
+      "media_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAaQAAADSCAIAAACKIiMKAAADIklEQVR4nO3dMU4CURRA0cHMcowVW3BDNKyBhg25BSrjMijpaAwthaIJfMd7Tj3Fyy9uXqb4f3U8nSeA/+5p9AAAjyB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAwjx4A+Mp6s13KAR32u+kPs9kBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCfPoAbjw6jvcm80OSBA7IEHsgASxAxLEDkgQOyBB7IAEsQMSxA5IEDsgQeyABLEDEsQOSBA7IEHsgASxAxLEDkgQOyBB7IAEsQMSxA5IEDsgQeyABLEDEsQOSBA7IEHsgASxAxLEDkgQOyBB7IAEsQMSxA5IEDsgQeyABLEDEsQOSBA7IEHsgASxAxLEDkgQOyBB7IAEsQMS5tEDwLX1ZruUQznsd6NH4FY2OyBB7IAEsQMSxA5IEDsgQeyABLEDEsQOSBA7IEHsgASxAxLEDkgQOyBB7IAEsQMSxA5IGHZ5pwsagUey2QEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkLA6ns63f/388nrPYQC+8fH+Nv2KzQ5IEDsgQeyAhJ/9swNYKJsdkCB2QILYAQliBySIHZAgdkCC2AEJYgckiB2QIHZAgtgBCWIHJIgdkCB2QILYAQliBySIHZAgdkCC2AFTwSdAVhk7KtodRgAAAABJRU5ErkJggg==",
+      "alt_text": "Figure 1. Orders by period"
+    }
+  ],
+  "warnings": [
+    "docx_estimated_pagination_and_boxes"
+  ]
+}

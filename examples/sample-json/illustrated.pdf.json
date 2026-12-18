@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "format": "pdf",
+  "pages": [
+    {
+      "number": 1,
+      "width": 600.0,
+      "height": 800.0,
+      "unit": "pt",
+      "geometry": "source"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "heading",
+      "content": "Regional sales",
+      "page": 1,
+      "bbox": [
+        60.0,
+        36.554,
+        214.066,
+        58.554
+      ],
+      "source": "native",
+      "parent_section": null,
+      "level": 1,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e2",
+      "type": "caption",
+      "content": "Table 1. Orders by region",
+      "page": 1,
+      "bbox": [
+        60.0,
+        83.277,
+        184.718,
+        94.277
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": "e3",
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e3",
+      "type": "table",
+      "content": {
+        "rows": [
+          [
+            "Region",
+            "Orders"
+          ],
+          [
+            "East",
+            "123"
+          ],
+          [
+            "West",
+            "456"
+          ]
+        ],
+        "spans": [],
+        "unassigned_text": []
+      },
+      "page": 1,
+      "bbox": [
+        60.0,
+        110.0,
+        440.0,
+        242.0
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": "e2",
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": "pdf_grid",
+        "filled_fraction": 1.0,
+        "flags": []
+      }
+    },
+    {
+      "id": "e4",
+      "type": "figure",
+      "content": "Figure 1. Distribution of orders",
+      "page": 1,
+      "bbox": [
+        60.0,
+        300.0,
+        270.0,
+        405.0
+      ],
+      "source": "raster",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": "a1",
+      "caption_id": "e5",
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e5",
+      "type": "caption",
+      "content": "Figure 1. Distribution of orders",
+      "page": 1,
+      "bbox": [
+        60.0,
+        417.277,
+        207.939,
+        428.277
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": "e4",
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e6",
+      "type": "figure",
+      "content": "Figure 2. Quarterly trend",
+      "page": 1,
+      "bbox": [
+        64.5,
+        474.5,
+        211.5,
+        570.5
+      ],
+      "source": "vector",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": "a2",
+      "caption_id": "e7",
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": [
+          "inferred_figure"
+        ]
+      }
+    },
+    {
+      "id": "e7",
+      "type": "caption",
+      "content": "Figure 2. Quarterly trend",
+      "page": 1,
+      "bbox": [
+        60.0,
+        585.277,
+        179.823,
+        596.277
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": "e6",
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "a1",
+      "media_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAnYAAAE7CAIAAADfGFuBAAAGp0lEQVR4nO3bv25bZRyA4VOULZZa5waQKHfQqX9GJCbEFFFugOvpXVDEUkRXRsSKmNsIRIYkqmNbxKJKHMTQDQaQ6jd2e57nAj799H3SeXX8+dx6dXE1AACb9sHGVwQAJBYAKt5iASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBILHXLAvAP11erU+Xi8v19Wi3ZjrZP5hMhtGQWIAbcrJcPHn2/Hg2G+2OHz68f/jowTAaEgtwQ67W18ez2dHp2Wh3fL5aDWPiLhYAEhILAAmJBYCExAJAQmIBQGIB4N3hLRYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJDYa5ZlXC6v1qfLxeX6ehir6WT/YDLZ9hTAbpFYNuBkuXjy7PnxbDba3Tx8eP/w0YNtTwHsFollA67W18ez2dHp2Wh3c75abXsEYOe4iwWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAKAxALAu8NbLAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgsdcsC2zZ+cXFDz//Ml+thrG6d/ejex/f3fYUjJrEwvtpfrH69sefjk7PhrH66tNPJJbt8kMxACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQ2BveNZdX69Pl4nJ9PYzVdLJ/MJlsewoA3rvEniwXT549P57NhrE6fHj/8NGDbU8BwHuX2Kv19fFsdnR6NozVfLXa9ggA/Dd3sQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACT23n6J8/PF+fliuCm/v5q9Xvzx18Wfw1jNTl69ePHrsEscikPZQQ5lB8127/H1xsHBnYODOxtf9tari6u3XOLrp989/eb74aZcrtdni+Xlej2M1XSyP51Mhl3iUBzKDnIoO2i6e4+vNx5/8dmXjz/fxbfY+Xz58uVvmxiG/+V89fr8dGazdopD2UEOZQed7+rjaz5fFsu6iwWAhMQCQEJiASCxgbvY6fT23bsfbmIYANiC6fR2sewG/lF8wx/tAMBYPtoBAP7NXSwAJCQWABISCwAJiQWAhMQCQEJiASAhsQCQkFgASEgsACQkFgASEgsACYkFgITEAkBCYgEgIbEAkJBYAEhILAAkJBYAEhILAAmJBYCExAJAQmIBICGxAJCQWABISCwAJCQWABISCwAJiQWAofA3SM0E9kJBFpgAAAAASUVORK5CYII=",
+      "alt_text": "Figure 1. Distribution of orders"
+    },
+    {
+      "id": "a2",
+      "media_type": "image/png",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAboAAAEhCAIAAACGNPJSAAAEEUlEQVR4nO3XwYmEQBBA0Z7FQAzHrMSsDMdMeg8bwHwWYRh87+KlDkUfPuVrzjkAeOfn7QQAY4zFKwD/s27HQ57uOnfXJUDlZxwgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuAZKljXGPdTse8pTXuX96BbiZ6xIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUsAuQS4j+sSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgGRpY/BN1u0Yz3Cd+6dXeBDXJUAilwCJXAIkcgmQyCVAIpcAiVwCJHIJkMglQCKXAHIJcB/XJUAilwCJXAIkcgmQyCVAIpcAiVwCJHIJkMglQCKXAIlcAiRyCZDIJUAilwCJXAIkcgmQyCVAIpcAyfL3WbdjPMN17p9eAfhKrkuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRI5BIgkUuARC4BErkESOQSIJFLgEQuARK5BEjkEiCRS4BELgESuQRIXnPONgnwaK5LgFH8AkeQFEPNH6NzAAAAAElFTkSuQmCC",
+      "alt_text": "Figure 2. Quarterly trend"
+    }
+  ],
+  "warnings": []
+}

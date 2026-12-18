@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "format": "pdf",
+  "pages": [
+    {
+      "number": 1,
+      "width": 600.0,
+      "height": 800.0,
+      "unit": "pt",
+      "geometry": "source"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "heading",
+      "content": "Operations across the two regional offices",
+      "page": 1,
+      "bbox": [
+        40.0,
+        43.761,
+        505.244,
+        66.761
+      ],
+      "source": "native",
+      "parent_section": null,
+      "level": 1,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e2",
+      "type": "paragraph",
+      "content": "Left column paragraph 1.",
+      "page": 1,
+      "bbox": [
+        40.0,
+        118.484,
+        173.404,
+        130.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e3",
+      "type": "paragraph",
+      "content": "Left column paragraph 2.",
+      "page": 1,
+      "bbox": [
+        40.0,
+        158.484,
+        173.404,
+        170.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e4",
+      "type": "paragraph",
+      "content": "Left column paragraph 3.",
+      "page": 1,
+      "bbox": [
+        40.0,
+        198.484,
+        173.404,
+        210.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e5",
+      "type": "paragraph",
+      "content": "Right column paragraph 1.",
+      "page": 1,
+      "bbox": [
+        315.0,
+        118.484,
+        456.396,
+        130.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e6",
+      "type": "paragraph",
+      "content": "Right column paragraph 2.",
+      "page": 1,
+      "bbox": [
+        315.0,
+        158.484,
+        456.396,
+        170.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e7",
+      "type": "paragraph",
+      "content": "Right column paragraph 3.",
+      "page": 1,
+      "bbox": [
+        315.0,
+        198.484,
+        456.396,
+        210.484
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    }
+  ],
+  "assets": [],
+  "warnings": []
+}

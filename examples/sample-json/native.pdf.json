@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "format": "pdf",
+  "pages": [
+    {
+      "number": 1,
+      "width": 600.0,
+      "height": 800.0,
+      "unit": "pt",
+      "geometry": "source"
+    },
+    {
+      "number": 2,
+      "width": 600.0,
+      "height": 800.0,
+      "unit": "pt",
+      "geometry": "source"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "heading",
+      "content": "Operations",
+      "page": 1,
+      "bbox": [
+        60.0,
+        35.968,
+        186.696,
+        59.968
+      ],
+      "source": "native",
+      "parent_section": null,
+      "level": 1,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e2",
+      "type": "heading",
+      "content": "Team notes",
+      "page": 1,
+      "bbox": [
+        60.0,
+        87.519,
+        154.469,
+        104.519
+      ],
+      "source": "native",
+      "parent_section": "e1",
+      "level": 2,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e3",
+      "type": "paragraph",
+      "content": "The first line of the report continues on the next line.",
+      "page": 1,
+      "bbox": [
+        60.0,
+        125.484,
+        248.088,
+        152.484
+      ],
+      "source": "native",
+      "parent_section": "e2",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e4",
+      "type": "list_item",
+      "content": "1. Check inventory",
+      "page": 1,
+      "bbox": [
+        60.0,
+        175.484,
+        159.372,
+        187.484
+      ],
+      "source": "native",
+      "parent_section": "e2",
+      "level": 1,
+      "list_id": "list-4",
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e5",
+      "type": "list_item",
+      "content": "2. Update records",
+      "page": 1,
+      "bbox": [
+        60.0,
+        195.484,
+        155.376,
+        207.484
+      ],
+      "source": "native",
+      "parent_section": "e2",
+      "level": 1,
+      "list_id": "list-4",
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e6",
+      "type": "paragraph",
+      "content": "The section continues here.",
+      "page": 2,
+      "bbox": [
+        60.0,
+        55.484,
+        207.408,
+        67.484
+      ],
+      "source": "native",
+      "parent_section": "e2",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": null,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    }
+  ],
+  "assets": [],
+  "warnings": []
+}

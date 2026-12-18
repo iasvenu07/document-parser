@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "format": "png",
+  "pages": [
+    {
+      "number": 1,
+      "width": 1200.0,
+      "height": 1600.0,
+      "unit": "px",
+      "geometry": "source"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "table",
+      "content": {
+        "rows": [
+          [
+            "Region",
+            "Orders"
+          ],
+          [
+            "East",
+            "123"
+          ],
+          [
+            "West",
+            "456"
+          ]
+        ],
+        "spans": [],
+        "unassigned_text": []
+      },
+      "page": 1,
+      "bbox": [
+        119.0,
+        219.0,
+        879.0,
+        483.0
+      ],
+      "source": "ocr",
+      "parent_section": null,
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": 0.9999,
+        "table_method": "raster_grid",
+        "filled_fraction": 1.0,
+        "flags": [
+          "inferred_grid"
+        ]
+      }
+    }
+  ],
+  "assets": [],
+  "warnings": []
+}

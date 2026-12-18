@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "format": "jpeg",
+  "pages": [
+    {
+      "number": 1,
+      "width": 1200.0,
+      "height": 1600.0,
+      "unit": "px",
+      "geometry": "source"
+    }
+  ],
+  "elements": [
+    {
+      "id": "e1",
+      "type": "heading",
+      "content": "Delivery report",
+      "page": 1,
+      "bbox": [
+        132.0,
+        162.0,
+        575.0,
+        240.0
+      ],
+      "source": "ocr",
+      "parent_section": null,
+      "level": 1,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": 0.9999,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e2",
+      "type": "paragraph",
+      "content": "Invoice number 2048",
+      "page": 1,
+      "bbox": [
+        135.0,
+        333.0,
+        556.0,
+        383.0
+      ],
+      "source": "ocr",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": 0.9831,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    },
+    {
+      "id": "e3",
+      "type": "paragraph",
+      "content": "Shipment received",
+      "page": 1,
+      "bbox": [
+        132.0,
+        447.0,
+        509.0,
+        503.0
+      ],
+      "source": "ocr",
+      "parent_section": "e1",
+      "level": null,
+      "list_id": null,
+      "asset_id": null,
+      "caption_id": null,
+      "target_id": null,
+      "anchor": null,
+      "quality": {
+        "ocr_confidence": 0.9998,
+        "table_method": null,
+        "filled_fraction": null,
+        "flags": []
+      }
+    }
+  ],
+  "assets": [],
+  "warnings": []
+}
