@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1632" viewBox="0 0 720 816" role="img" aria-labelledby="title description">
+  <title id="title">Document Parser architecture</title>
+  <desc id="description">FastAPI and the folder command share a parser. After checking the file type and size, the parser combines native text, local OCR, tables and figures as needed. It restores reading order, links captions and sections, and returns structured JSON with assets and quality flags.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#12243c"/>
+      <stop offset="1" stop-color="#091425"/>
+    </linearGradient>
+    <linearGradient id="output" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#103c43"/>
+      <stop offset="1" stop-color="#102e37"/>
+    </linearGradient>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f3f8ff; }
+      .title { font-size: 27px; font-weight: 700; }
+      .detail { font-size: 23px; fill: #d2e1f6; }
+      .icon { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .stage { fill: #1a304a; stroke: #496889; stroke-width: 1.5; }
+      .flow { stroke: #8eb4e2; stroke-width: 3; fill: none; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="718" height="814" rx="24" fill="url(#surface)" stroke="#385271" stroke-width="2"/>
+
+  <!-- Either entry point sends the file to the same parser. -->
+  <rect class="stage" x="24" y="24" width="326" height="94" rx="15"/>
+  <rect class="stage" x="370" y="24" width="326" height="94" rx="15"/>
+  <g class="icon" stroke="#7ee6d6" transform="translate(55 47)">
+    <circle cx="24" cy="24" r="22"/>
+    <path d="M27 8 12 27h10l-2 13 16-20H25Z" fill="#7ee6d6" stroke="none"/>
+  </g>
+  <text class="title" x="125" y="62">FastAPI</text>
+  <text class="detail" x="125" y="94">POST /parse</text>
+  <g class="icon" stroke="#a0c9ff" transform="translate(400 50)">
+    <rect x="0" y="0" width="48" height="42" rx="7"/>
+    <path d="m10 12 9 9-9 9m15 0h12"/>
+  </g>
+  <text class="title" x="470" y="62">Folder CLI</text>
+  <text class="detail" x="470" y="94">docparse</text>
+
+  <path class="flow" d="M187 119v10q0 8 8 8h330q8 0 8-8v-10M360 137v16"/>
+  <path fill="#8eb4e2" d="m351 149 9 12 9-12Z"/>
+  <rect class="stage" x="78" y="166" width="564" height="70" rx="15"/>
+  <g class="icon" stroke="#a0c9ff" transform="translate(136 180)">
+    <path d="M20 1 37 8v10c0 11-7 19-17 24C10 37 3 29 3 18V8Z"/>
+    <path d="m12 21 6 6 11-13"/>
+  </g>
+  <text class="title" x="199" y="210">Check file type and size</text>
+  <path class="flow" d="M360 237v22"/>
+  <path fill="#8eb4e2" d="m351 255 9 12 9-12Z"/>
+
+  <!-- A single page may use more than one of these four paths. -->
+  <rect x="24" y="272" width="672" height="282" rx="18" fill="#0b192d" stroke="#496889" stroke-width="1.5"/>
+  <text class="title" x="360" y="310" text-anchor="middle">Extract each region</text>
+  <g transform="translate(40 330)">
+    <rect width="312" height="96" rx="13" fill="#deecff"/>
+    <g class="icon" stroke="#2058af" transform="translate(20 27)">
+      <path d="M1 10V3h36v7M19 4v34M10 39h18"/>
+    </g>
+    <text class="title" x="76" y="40" style="fill:#163e7a">Native text</text>
+    <text class="detail" x="76" y="73" style="fill:#163e7a">PDF and DOCX</text>
+  </g>
+  <g transform="translate(368 330)">
+    <rect width="312" height="96" rx="13" fill="#ffecd5"/>
+    <g class="icon" stroke="#a54a10" transform="translate(20 27)">
+      <path d="M2 13V3h10m16 0h10v10M2 29v10h10m16 0h10V29M0 21h40M12 13h16M12 29h16"/>
+    </g>
+    <text class="title" x="76" y="40" style="fill:#793507">Local OCR</text>
+    <text class="detail" x="76" y="73" style="fill:#793507">Scans and images</text>
+  </g>
+  <g transform="translate(40 440)">
+    <rect width="312" height="96" rx="13" fill="#d7f8ed"/>
+    <g class="icon" stroke="#08725f" transform="translate(20 27)">
+      <rect x="0" y="3" width="40" height="36" rx="4"/>
+      <path d="M1 15h38M1 27h38M15 16v22"/>
+    </g>
+    <text class="title" x="76" y="40" style="fill:#055648">Tables</text>
+    <text class="detail" x="76" y="73" style="fill:#055648">Cells and spans</text>
+  </g>
+  <g transform="translate(368 440)">
+    <rect width="312" height="96" rx="13" fill="#eee5ff"/>
+    <g class="icon" stroke="#7042be" transform="translate(20 27)">
+      <rect x="0" y="3" width="40" height="36" rx="4"/>
+      <circle cx="12" cy="14" r="3"/>
+      <path d="m1 33 10-9 6 6 12-14 10 11"/>
+    </g>
+    <text class="title" x="76" y="40" style="fill:#4c258b">Figures</text>
+    <text class="detail" x="76" y="73" style="fill:#4c258b">Images and charts</text>
+  </g>
+  <path class="flow" d="M360 555v22"/>
+  <path fill="#8eb4e2" d="m351 573 9 12 9-12Z"/>
+
+  <rect class="stage" x="54" y="590" width="612" height="84" rx="15"/>
+  <g class="icon" stroke="#a0c9ff" transform="translate(86 611)">
+    <rect x="1" y="2" width="44" height="11" rx="3"/>
+    <rect x="1" y="22" width="17" height="18" rx="3"/>
+    <path d="M27 23h18M27 32h14M27 40h10"/>
+  </g>
+  <text class="title" x="161" y="625">Restore reading order</text>
+  <text class="detail" x="161" y="657">Link sections, captions and assets</text>
+  <path class="flow" d="M360 675v22"/>
+  <path fill="#8eb4e2" d="m351 693 9 12 9-12Z"/>
+
+  <rect x="54" y="710" width="612" height="84" rx="15" fill="url(#output)" stroke="#4dd3be" stroke-width="2"/>
+  <g class="icon" stroke="#75f0d4" transform="translate(86 731)">
+    <path d="M16 1Q8 1 8 10v4q0 7-8 7 8 0 8 7v4q0 9 8 9M30 1q8 0 8 9v4q0 7 8 7-8 0-8 7v4q0 9-8 9"/>
+  </g>
+  <text class="title" x="161" y="745" style="fill:#8bf4dc">Structured JSON</text>
+  <text class="detail" x="161" y="777" style="fill:#e0fff7">Elements, assets and quality flags</text>
+</svg>
