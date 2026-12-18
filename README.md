@@ -1,8 +1,69 @@
-# Document parser
+<h1 align="center">📄 Document Parser</h1>
 
-Extract text, tables and figures from PDFs, DOCX files, PNGs and JPEGs. The FastAPI service and command-line tool run locally and return the same JSON, with page coordinates, reading order and quality flags.
+<p align="center">
+  Turn documents into structured JSON. Trace each paragraph, table and figure back to the page.
+</p>
 
-[Run the parser](#run) · [Sample JSON](#sample-json) · [All eight examples](examples/README.md) · [Output schema](#read-the-result)
+<p align="center">
+  <code>PDF</code> &nbsp; <code>DOCX</code> &nbsp; <code>PNG</code> &nbsp; <code>JPEG</code>
+  <br>
+  <sub>Python 3.11–3.13 &nbsp; · &nbsp; FastAPI &nbsp; · &nbsp; Local OCR &nbsp; · &nbsp; JSON schema 1.0</sub>
+</p>
+
+<p align="center">
+  <a href="#run">🚀 Quick start</a> &nbsp; · &nbsp;
+  <a href="#how-it-works">⚙️ How it works</a> &nbsp; · &nbsp;
+  <a href="#design-principles">🧭 Principles</a> &nbsp; · &nbsp;
+  <a href="#from-one-page-to-seven-elements">🔍 Visual example</a> &nbsp; · &nbsp;
+  <a href="#sample-json">🧾 Sample JSON</a>
+</p>
+
+## How it works
+
+Upload one file through FastAPI or point the CLI at a folder. Both use the [same parser](docparse/pipeline.py). It checks the file signature and size, then chooses the extraction methods each page needs.
+
+```mermaid
+flowchart TB
+    api("FastAPI · POST /parse") --> route
+    cli("CLI · docparse") --> route
+    route("Check file signature and size")
+    route --> words("Native text<br/>PDF and DOCX")
+    route --> ocr("Local OCR<br/>Scans and images")
+    route --> tables("Tables<br/>Cells and spans")
+    route --> figures("Figures<br/>Images and charts")
+    words --> layout
+    ocr --> layout
+    tables --> layout
+    figures --> layout
+    layout("Restore reading order<br/>Link sections, captions and assets")
+    layout --> result(["Structured JSON<br/>Elements, assets and quality flags"])
+
+    classDef entry fill:#11253E,stroke:#6586A9,color:#F2F7FF,stroke-width:1.5px
+    classDef process fill:#EAF0F7,stroke:#7992AC,color:#1B344E,stroke-width:1.5px
+    classDef native fill:#E8F1FF,stroke:#3976DF,color:#153F8D,stroke-width:2px
+    classDef scan fill:#FFF0E1,stroke:#DD7020,color:#8C390B,stroke-width:2px
+    classDef grid fill:#DFF7F1,stroke:#12907C,color:#075A4E,stroke-width:2px
+    classDef visual fill:#F2EAFF,stroke:#8B56D2,color:#512692,stroke-width:2px
+    class api,cli,result entry
+    class route,layout process
+    class words native
+    class ocr scan
+    class tables grid
+    class figures visual
+```
+
+**One page can use several paths.** In the [mixed PDF](tests/samples/mixed.pdf), the parser reads *Dispatch* directly from the PDF, runs OCR on the embedded receipt and links the receipt to its caption. The [result](examples/sample-json/mixed.pdf.json) keeps “Invoice number 2048” with the image it came from.
+
+## Design principles
+
+| Principle | How it shapes the output |
+| --- | --- |
+| 📍 **Trace every element** | Use `page` and `bbox` to find the source. DOCX also includes an XML `anchor` and marks estimated positions. |
+| 🧩 **Preserve relationships** | Headings own their sections, merged cells retain their spans, and captions link back to figures and tables. |
+| 🔎 **Prefer native text** | When OCR overlaps a searchable text layer, keep the native words to avoid duplicates. |
+| 🚩 **Make uncertainty visible** | OCR scores, table coverage and review flags help you decide which regions to check. Failed regions can appear as `unparsed`. |
+| 🏠 **Process files locally** | RapidOCR runs its bundled models on the CPU with ONNX Runtime. No cloud OCR account or API key is required. |
+| 🔧 **Keep engines replaceable** | [Interfaces](docparse/core.py) separate text, OCR, tables, figures and layout from the API and CLI. |
 
 ## From one page to seven elements
 
@@ -36,7 +97,7 @@ The [regional sales PDF](tests/samples/illustrated.pdf) contains a heading, a ta
   </tbody>
 </table>
 
-[Open the layered PDF](examples/illustrated-page-1-overlay.pdf) to toggle the annotations in a PDF viewer with layer controls.
+[Toggle the annotations in the layered PDF](examples/illustrated-page-1-overlay.pdf) · [Explore all eight examples](examples/README.md)
 
 ## Sample JSON
 
@@ -109,31 +170,42 @@ The [scanned PDF](tests/samples/scanned.pdf) has no text layer. This paragraph f
 
 ## Run
 
-Use 64-bit CPython 3.11–3.13. The tested environment used Python 3.12 on Windows. Start in this directory.
+Use 64-bit CPython 3.11–3.13. The examples were tested on Windows with Python 3.12. From the repository root, create a virtual environment with `python -m venv .venv`.
 
-Create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on Linux and macOS.
+| Shell | Activate the environment |
+| --- | --- |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| Linux or macOS | `source .venv/bin/activate` |
+
+### Install and parse the samples
 
 ```sh
 python -m pip install ".[test]"
-python -m pytest -q
+docparse tests/samples --output results
+```
+
+Open `results/illustrated.pdf.json` and compare it with the [visual example](#from-one-page-to-seven-elements). The first image loads RapidOCR’s bundled ONNX models. For runtime dependencies alone, install with `python -m pip install .`.
+
+<details>
+<summary>How the folder command handles files and failures</summary>
+
+The CLI descends into subfolders, skips unsupported extensions and symlinks, and writes one UTF-8 JSON file per input. It atomically replaces successful outputs, reports failures to stderr, continues, and exits with status 1 if any file failed. Prior outputs for failed files stay unchanged.
+
+</details>
+
+### Start the API
+
+```sh
 python -m uvicorn docparse.api:app --host 127.0.0.1 --port 8000
 ```
 
-For runtime dependencies alone, use `python -m pip install .`. RapidOCR includes the default ONNX models. No OCR executable, Office installation or API key is required. The first image request loads the models into memory.
-
-Send a single multipart field named `file`. Use `curl.exe` in Windows PowerShell. See [the running API contract](http://127.0.0.1:8000/openapi.json) for the full schema.
+In a second terminal, send a single multipart field named `file`. Use `curl.exe` in Windows PowerShell.
 
 ```sh
 curl -F "file=@tests/samples/illustrated.pdf" http://127.0.0.1:8000/parse -o result.json
 ```
 
-To process a folder without starting the server, activate the environment and run
-
-```sh
-docparse tests/samples --output results
-```
-
-The command descends into subfolders, skips unsupported extensions and symlinks, and writes UTF-8 files such as `results/report.docx.json`. It atomically replaces successful outputs, reports failures to stderr, continues, and exits with status 1 if any file failed. Prior outputs for failed files stay unchanged.
+Explore the running service in [Swagger UI](http://127.0.0.1:8000/docs) or view its [OpenAPI schema](http://127.0.0.1:8000/openapi.json).
 
 ## Read the result
 
@@ -149,9 +221,16 @@ The command descends into subfolders, skips unsupported extensions and symlinks,
 | `figure`, `caption` | Follow `asset_id` into `assets` and `caption_id` to a caption. Captions link back by `target_id`. Each asset has `media_type`, `data_base64` and `alt_text`. |
 | `unparsed` | Inspect the bounding box and `quality.flags` for missing or unreliable content. |
 
-OCR confidence is the mean recognition score in [0, 1]. Any token below 0.75 triggers `low_ocr_confidence`. A null score means no recognized tokens contributed. Table quality reports the extraction method and fraction of populated origin cells. This measures completeness. It does not estimate correctness. Review flags for inferred grids, ambiguous assignments, sparse tables, failed detectors and unmatched captions. A partial extraction can return HTTP 200.
+> [!IMPORTANT]
+> A partial extraction can return HTTP 200. Check `warnings`, `quality.flags` and any `unparsed` elements before relying on the result.
+
+- **OCR confidence** is the mean recognition score from 0 to 1. Any token below 0.75 triggers `low_ocr_confidence`. A null score means no recognized tokens contributed.
+- **Table coverage** is the fraction of populated origin cells. A value of 1.0 means every origin cell has content. A full table can still contain recognition errors.
 
 ## Choices and assumptions
+
+<details>
+<summary>📐 How layout, OCR and table detection work, and where they can fail</summary>
 
 - **PDF and layout.** pdfplumber supplies positioned words and ruled cells. PDFium renders pages on demand. OpenCV locates raster grids and illustrations. Recursive whitespace cuts assume horizontal, left-to-right columns. Heading ranks use typography and section numbering. Very tight gutters, rotated text and overlapping content may need review.
 - **Scans.** RapidOCR runs locally on CPU for scans and image regions. Native text wins on overlap. A bitmap covering at least 72% of the page is treated as the scan itself. The threshold drops to 50% for a lone image with no native text to accommodate print margins. Handwriting, skew and poor contrast can reduce accuracy.
@@ -159,14 +238,67 @@ OCR confidence is the mean recognition score in [0, 1]. Any token below 0.75 tri
 - **Tables.** NumPy measures geometry and coverage. Pandas preserves cell strings, including leading zeros. Borderless detection requires at least three aligned rows and numeric evidence in two rows. Irregular or text-only borderless tables can remain text. Tables are page-local.
 - **Visuals.** PDF and scan assets are rendered PNG crops. DOCX images are normalized to PNG. Native Word charts retain their chart XML and cached title text. Nearby numbered captions and Word caption styles supply links. Descriptions use author alt text, captions or visible labels. A generic fallback is flagged. Chart values are not inferred from bar heights.
 
+</details>
+
 ## Operations and extension
 
-Errors use `{"error":{"code":"encrypted_file","message":"Remove PDF encryption before parsing."}}`. Expect 413 for limits, 415 for unsupported types and 422 for malformed, empty or encrypted inputs. File signatures control routing. Unavailable or busy workers return 503, timeouts 504 and unexpected failures 500.
+<details>
+<summary>🛡️ Resource limits and API errors</summary>
 
-The service keeps no document store. Multipart uploads may spool to temporary files for the duration of a request. Each Uvicorn process runs one isolated parser child, reused across requests. Size worker count to available CPU and memory. The API and CLI apply a 120-second processing timeout per file. Limits include 25 MiB per input, 100 pages, 24 million pixels per image, 300 million decoded pixels per document, 50,000 cells per table, 40 MiB of decoded assets and 100 MiB of expanded DOCX data. See [core.py](docparse/core.py) for budgets. Run with OS memory and CPU limits for untrusted inputs.
+The service keeps no document store. Multipart uploads may spool to temporary files during a request. Each Uvicorn process reuses one isolated parser child. Size worker count to the available CPU and memory, and apply OS resource limits for untrusted inputs.
 
-Implement a protocol in [core.py](docparse/core.py) and inject the adapter through [Engines](docparse/processing.py). For example, a replacement recognizer implements `read(raster)` and returns `Word` instances in the coordinate space of `raster.box`. The library entry point is `Parser(Engines(ocr=my_recognizer)).parse(data, filename)` from [pipeline.py](docparse/pipeline.py). The worker creates its parser in [worker.py](docparse/worker.py).
+| Budget | Limit |
+| --- | --- |
+| File size and page count | 25 MiB and 100 pages |
+| Image decoding | 24 million pixels per image, 300 million per document |
+| Extracted assets | 40 MiB per document before Base64 encoding |
+| Table size | 50,000 cells per table |
+| Expanded DOCX data | 100 MiB |
+| API and CLI processing time | 120 seconds per file |
 
-Run `python tests/make_samples.py` to regenerate the eight fixtures. [Extraction tests](tests/test_extraction.py) cover live OCR and engine substitution. [Geometry tests](tests/test_geometry.py) and [service tests](tests/test_service.py) cover source mapping, errors and batch behavior.
+See [core.py](docparse/core.py) and [worker.py](docparse/worker.py) for the limits.
 
-See the [example guide](examples/README.md) to verify an installed service, inspect captions or regenerate the sample outputs.
+Errors follow this format.
+
+```json
+{"error":{"code":"encrypted_file","message":"Remove PDF encryption before parsing."}}
+```
+
+| HTTP status | Meaning |
+| --- | --- |
+| 413 | Input or processing limit exceeded |
+| 415 | Unsupported document type |
+| 422 | Empty, malformed or encrypted document |
+| 500 | Unexpected processing failure |
+| 503 | Worker busy or unavailable |
+| 504 | Processing timeout |
+
+</details>
+
+<details>
+<summary>🔌 Replace an extraction engine</summary>
+
+Implement a protocol from [core.py](docparse/core.py) and pass your adapter to [Engines](docparse/processing.py). For example, an OCR adapter implements `read(raster)` and returns `Word` objects in the coordinate space of `raster.box`.
+
+```python
+from docparse.pipeline import Parser
+from docparse.processing import Engines
+
+def parse_with_ocr(data, filename, recognizer):
+    parser = Parser(Engines(ocr=recognizer))
+    return parser.parse(data, filename)
+```
+
+The API and CLI create their parser in [worker.py](docparse/worker.py).
+
+</details>
+
+### 🧪 Test the parser
+
+```sh
+python -m pytest -q
+```
+
+[Extraction tests](tests/test_extraction.py) exercise live OCR and engine substitution. [Geometry tests](tests/test_geometry.py) check source mapping. [Service tests](tests/test_service.py) cover HTTP errors and batch behavior.
+
+Use `python tests/make_samples.py` to regenerate the fixtures. The [example guide](examples/README.md) explains how to reproduce the JSON outputs and annotated page.
