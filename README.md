@@ -1,56 +1,34 @@
 <h1 align="center">📄 Document Parser</h1>
 
 <p align="center">
-  Turn documents into structured JSON. Trace each paragraph, table and figure back to the page.
+  <a href="pyproject.toml"><img src="docs/badge-python.svg" width="158" height="32" alt="Python 3.11–3.13"></a>
+  <a href="#start-the-api"><img src="docs/badge-fastapi.svg" width="98" height="32" alt="FastAPI"></a>
+  <a href="#how-it-works"><img src="docs/badge-ocr.svg" width="112" height="32" alt="Local OCR"></a>
+  <a href="#read-the-result"><img src="docs/badge-schema.svg" width="120" height="32" alt="JSON schema 1.0"></a>
 </p>
 
 <p align="center">
-  <code>PDF</code> &nbsp; <code>DOCX</code> &nbsp; <code>PNG</code> &nbsp; <code>JPEG</code>
-  <br>
-  <sub>Python 3.11–3.13 &nbsp; · &nbsp; FastAPI &nbsp; · &nbsp; Local OCR &nbsp; · &nbsp; JSON schema 1.0</sub>
+  Turn PDFs, DOCX files, PNGs and JPEGs into structured JSON.<br>
+  Trace each paragraph, table and figure back to the page.
 </p>
 
 <p align="center">
-  <a href="#run">🚀 Quick start</a> &nbsp; · &nbsp;
-  <a href="#how-it-works">⚙️ How it works</a> &nbsp; · &nbsp;
-  <a href="#design-principles">🧭 Principles</a> &nbsp; · &nbsp;
-  <a href="#from-one-page-to-seven-elements">🔍 Visual example</a> &nbsp; · &nbsp;
-  <a href="#sample-json">🧾 Sample JSON</a>
+  <a href="#run">🚀 Quick start</a> ·
+  <a href="#how-it-works">⚙️ Workflow</a> ·
+  <a href="#design-principles">🧭 Principles</a> ·
+  <a href="#from-one-page-to-seven-elements">🔍 Example</a> ·
+  <a href="#sample-json">🧾 JSON</a>
 </p>
 
 ## How it works
 
 Upload one file through FastAPI or point the CLI at a folder. Both use the [same parser](docparse/pipeline.py). It checks the file signature and size, then chooses the extraction methods each page needs.
 
-```mermaid
-flowchart TB
-    api("FastAPI · POST /parse") --> route
-    cli("CLI · docparse") --> route
-    route("Check file signature and size")
-    route --> words("Native text<br/>PDF and DOCX")
-    route --> ocr("Local OCR<br/>Scans and images")
-    route --> tables("Tables<br/>Cells and spans")
-    route --> figures("Figures<br/>Images and charts")
-    words --> layout
-    ocr --> layout
-    tables --> layout
-    figures --> layout
-    layout("Restore reading order<br/>Link sections, captions and assets")
-    layout --> result(["Structured JSON<br/>Elements, assets and quality flags"])
-
-    classDef entry fill:#11253E,stroke:#6586A9,color:#F2F7FF,stroke-width:1.5px
-    classDef process fill:#EAF0F7,stroke:#7992AC,color:#1B344E,stroke-width:1.5px
-    classDef native fill:#E8F1FF,stroke:#3976DF,color:#153F8D,stroke-width:2px
-    classDef scan fill:#FFF0E1,stroke:#DD7020,color:#8C390B,stroke-width:2px
-    classDef grid fill:#DFF7F1,stroke:#12907C,color:#075A4E,stroke-width:2px
-    classDef visual fill:#F2EAFF,stroke:#8B56D2,color:#512692,stroke-width:2px
-    class api,cli,result entry
-    class route,layout process
-    class words native
-    class ocr scan
-    class tables grid
-    class figures visual
-```
+<p align="center">
+  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="FastAPI and the CLI send files to a shared parser. After validation, it combines native text, local OCR, tables and figures as needed, restores reading order, links captions and returns structured JSON with assets and quality flags."></a>
+  <br>
+  <a href="docs/architecture.svg">Open the full-size architecture diagram ↗</a>
+</p>
 
 **One page can use several paths.** In the [mixed PDF](tests/samples/mixed.pdf), the parser reads *Dispatch* directly from the PDF, runs OCR on the embedded receipt and links the receipt to its caption. The [result](examples/sample-json/mixed.pdf.json) keeps “Invoice number 2048” with the image it came from.
 
