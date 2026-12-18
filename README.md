@@ -1,8 +1,111 @@
 # Document parser
 
-Parse PDF, DOCX, PNG and JPEG files locally. The HTTP service and folder command produce the same JSON. The service keeps no document store. Multipart uploads may spool to temporary files for the duration of a request.
+Extract text, tables and figures from PDFs, DOCX files, PNGs and JPEGs. The FastAPI service and command-line tool run locally and return the same JSON, with page coordinates, reading order and quality flags.
 
-[Sample inputs and outputs](examples/README.md) · [Scanned PDF result](examples/sample-json/scanned.pdf.json) · [Annotated page](examples/illustrated-page-1-overlay.pdf)
+[Run the parser](#run) · [Sample JSON](#sample-json) · [All eight examples](examples/README.md) · [Output schema](#read-the-result)
+
+## From one page to seven elements
+
+The [regional sales PDF](tests/samples/illustrated.pdf) contains a heading, a table, two charts and three captions. The boxes show the bounds of each element. Dashed arrows connect captions to their targets. For example, caption `e2` points to table `e3`.
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">Annotated page</th>
+      <th align="center">Extracted figures</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="60%" rowspan="2">
+        <a href="examples/illustrated-page-1-overlay.png"><img src="examples/illustrated-page-1-overlay.png" width="450" alt="Regional sales page with boxes e1 through e7. Arrows link e2 to e3, e5 to e4 and e7 to e6."></a>
+      </td>
+      <td align="center" width="40%">
+        <a href="examples/illustrated-figures/figure-1-distribution-of-orders.png"><img src="examples/illustrated-figures/figure-1-distribution-of-orders.png" width="260" alt="Four teal bars on a pale blue background, extracted from the embedded image."></a>
+        <br><strong>Figure 1. Distribution of orders</strong>
+        <br>Raster image <code>e4</code> · Caption <code>e5</code>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="examples/illustrated-figures/figure-2-quarterly-trend.png"><img src="examples/illustrated-figures/figure-2-quarterly-trend.png" width="220" alt="Four blue bars extracted from the PDF’s vector drawing."></a>
+        <br><strong>Figure 2. Quarterly trend</strong>
+        <br>Vector chart <code>e6</code> · Caption <code>e7</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+[Open the layered PDF](examples/illustrated-page-1-overlay.pdf) to toggle the annotations in a PDF viewer with layer controls.
+
+## Sample JSON
+
+This excerpt from the [full response](examples/sample-json/illustrated.pdf.json) shows how to recover table rows and trace a figure to its caption. The parser grouped the four blue bars into one figure, so it flagged the inferred boundary for review.
+
+```json
+{
+  "schema_version": "1.0",
+  "format": "pdf",
+  "elements": [
+    {
+      "id": "e3",
+      "type": "table",
+      "page": 1,
+      "bbox": [60, 110, 440, 242],
+      "caption_id": "e2",
+      "content": {
+        "rows": [
+          ["Region", "Orders"],
+          ["East", "123"],
+          ["West", "456"]
+        ]
+      },
+      "quality": {"table_method": "pdf_grid", "filled_fraction": 1.0, "flags": []}
+    },
+    {
+      "id": "e6",
+      "type": "figure",
+      "page": 1,
+      "bbox": [64.5, 474.5, 211.5, 570.5],
+      "source": "vector",
+      "asset_id": "a2",
+      "caption_id": "e7",
+      "quality": {"flags": ["inferred_figure"]}
+    },
+    {
+      "id": "e7",
+      "type": "caption",
+      "content": "Figure 2. Quarterly trend",
+      "target_id": "e6"
+    }
+  ],
+  "assets": [
+    {"id": "a2", "media_type": "image/png", "alt_text": "Figure 2. Quarterly trend"}
+  ]
+}
+```
+
+The full response includes both PNGs in `assets[].data_base64`. Match each figure’s `asset_id` to the corresponding asset’s `id` to decode its image.
+
+<details>
+<summary>See OCR output from a scanned invoice</summary>
+
+The [scanned PDF](tests/samples/scanned.pdf) has no text layer. This paragraph from its [OCR result](examples/sample-json/scanned.pdf.json) includes the location and recognition score. Element IDs are local to each document.
+
+```json
+{
+  "id": "e2",
+  "type": "paragraph",
+  "content": "Invoice number 2048",
+  "page": 1,
+  "bbox": [67.42, 165.726, 277.66, 192.742],
+  "source": "ocr",
+  "parent_section": "e1",
+  "quality": {"ocr_confidence": 0.9986, "flags": []}
+}
+```
+
+</details>
 
 ## Run
 
@@ -60,7 +163,7 @@ OCR confidence is the mean recognition score in [0, 1]. Any token below 0.75 tri
 
 Errors use `{"error":{"code":"encrypted_file","message":"Remove PDF encryption before parsing."}}`. Expect 413 for limits, 415 for unsupported types and 422 for malformed, empty or encrypted inputs. File signatures control routing. Unavailable or busy workers return 503, timeouts 504 and unexpected failures 500.
 
-Each Uvicorn process runs one isolated parser child, reused across requests. Size worker count to available CPU and memory. The API and CLI apply a 120-second processing timeout per file. Limits include 25 MiB per input, 100 pages, 24 million pixels per image, 300 million decoded pixels per document, 50,000 cells per table, 40 MiB of decoded assets and 100 MiB of expanded DOCX data. See [core.py](docparse/core.py) for budgets. Run with OS memory and CPU limits for untrusted inputs.
+The service keeps no document store. Multipart uploads may spool to temporary files for the duration of a request. Each Uvicorn process runs one isolated parser child, reused across requests. Size worker count to available CPU and memory. The API and CLI apply a 120-second processing timeout per file. Limits include 25 MiB per input, 100 pages, 24 million pixels per image, 300 million decoded pixels per document, 50,000 cells per table, 40 MiB of decoded assets and 100 MiB of expanded DOCX data. See [core.py](docparse/core.py) for budgets. Run with OS memory and CPU limits for untrusted inputs.
 
 Implement a protocol in [core.py](docparse/core.py) and inject the adapter through [Engines](docparse/processing.py). For example, a replacement recognizer implements `read(raster)` and returns `Word` instances in the coordinate space of `raster.box`. The library entry point is `Parser(Engines(ocr=my_recognizer)).parse(data, filename)` from [pipeline.py](docparse/pipeline.py). The worker creates its parser in [worker.py](docparse/worker.py).
 
