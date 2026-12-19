@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="44" viewBox="0 0 190 44" role="img" aria-labelledby="title">
+  <title id="title">Live Demo — Open DocParse</title>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#7858f0"/>
+      <stop offset="1" stop-color="#5031ce"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="189" height="43" rx="12" fill="url(#violet)" stroke="#967fff"/>
+  <circle cx="24" cy="22" r="11" fill="#fff"/>
+  <path d="M21.5 16.8 29 22l-7.5 5.2Z" fill="#6642dc" stroke="#6642dc" stroke-linejoin="round"/>
+  <text x="94" y="28" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif">Live Demo</text>
+  <path d="M149 12v20" stroke="#fff" stroke-opacity=".3"/>
+  <path d="M163 27l10-10m-9 0h9v9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
