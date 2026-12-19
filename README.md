@@ -1,6 +1,10 @@
 <h1 align="center">📄 Document Parser</h1>
 
 <p align="center">
+  <a href="https://iasvenu07.github.io/document-parser/"><img src="docs/badge-live-demo.svg" width="190" height="44" alt="Live Demo — Open DocParse"></a>
+</p>
+
+<p align="center">
   <a href="pyproject.toml"><img src="docs/badge-python.svg" width="158" height="32" alt="Python 3.11–3.13"></a>
   <a href="#start-the-api"><img src="docs/badge-fastapi.svg" width="98" height="32" alt="FastAPI"></a>
   <a href="#how-it-works"><img src="docs/badge-ocr.svg" width="112" height="32" alt="Local OCR"></a>
@@ -19,6 +23,31 @@
   <a href="#from-one-page-to-seven-elements">🔍 Example</a> ·
   <a href="#sample-json">🧾 JSON</a>
 </p>
+
+## Live demo
+
+[Open DocParse in your browser ↗](https://iasvenu07.github.io/document-parser/) and select the green table box `e3` in `illustrated.pdf` to see its cells and linked caption. Switch to **JSON** to inspect the result or choose **Download JSON** to save it.
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Page layout and table</th>
+      <th width="50%">Figures and captions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <a href="docs/demo-illustrated.jpg"><img src="docs/demo-illustrated.jpg" width="100%" alt="DocParse shows all seven labeled boxes on the sales report next to the extracted heading, table and first chart."></a>
+      </td>
+      <td width="50%" align="center">
+        <a href="docs/demo-figures.jpg"><img src="docs/demo-figures.jpg" width="100%" alt="DocParse shows the two charts beside the original page with captions for distribution of orders and quarterly trend."></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The eight **Samples** show saved results from the Python parser. **Choose file** processes your own document locally in the browser using PDF.js, Tesseract.js and a DOCX reader. Results can differ from the [Python API and CLI](#run).
 
 ## How it works
 
