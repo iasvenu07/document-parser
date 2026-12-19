@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Parse a PDF, DOCX or image in your browser. Explore text, tables, figures and source locations, then download structured JSON.">
+<title>DocParse — Document parser</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="./" class="brand"><img src="mark.svg" width="36" height="36" alt="">DocParse</a>
+  <nav>
+    <button id="help" data-icon="help">How it works</button>
+    <span class="divider"></span>
+    <a href="https://github.com/iasvenu07/document-parser" target="_blank" rel="noopener" data-icon="github">GitHub<span data-icon="external"></span></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Document parser</h1>
+    <button class="privacy" id="private" data-icon="shield">Files stay on your device</button>
+  </div>
+  <section id="drop" aria-label="Choose a document">
+    <svg class="art" viewBox="0 0 118 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="sheet" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eeebff"/></linearGradient>
+        <linearGradient id="purple" x2=".9" y2="1"><stop stop-color="#998aff"/><stop offset="1" stop-color="#5335e3"/></linearGradient>
+      </defs>
+      <g transform="rotate(-15 53 47)"><rect x="24" y="18" width="55" height="68" rx="8" fill="#cfc5ff" stroke="#ac9efc"/></g>
+      <g transform="rotate(10 60 44)">
+        <path d="M44 6h28l17 17v48q0 8-8 8H44q-8 0-8-8V14q0-8 8-8" fill="url(#sheet)" stroke="#9481fa" stroke-width="1.6"/>
+        <path d="M72 7v11q0 6 6 6h11" fill="#dbd5ff" stroke="#9683fd" stroke-width="1.6"/>
+        <path d="M47 26h13m-13 9h30M47 43h24M47 51h15" stroke="#aa9cf8" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <circle cx="82" cy="69" r="20" fill="url(#purple)" stroke="#faf9ff" stroke-width="3"/>
+      <path d="M82 78V60m-7 7 7-7 7 7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="#9a83ff" d="m17 12 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm87 19 1.6 5.4L111 38l-5.4 1.6L104 45l-1.6-5.4L97 38l5.4-1.6z"/>
+    </svg>
+    <div class="dropText"><h2>Drop a document here</h2>
+      <p>PDF, DOCX, PNG or JPG <span>·</span> Up to 25 MB</p></div>
+    <input id="file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" hidden>
+    <button id="choose" class="primary" data-icon="upload">Choose file</button>
+  </section>
+  <div id="notice" role="status" hidden></div>
+  <div id="busy" role="status" hidden><span class="spinner"></span><span id="loading">Loading examples…</span><button id="cancel">Cancel</button></div>
+  <section id="workspace" aria-label="Parser results" hidden>
+    <div class="tools">
+      <div class="fileInfo">
+        <span class="fileType" id="fileType"></span>
+        <div><div class="fileName"><strong id="name"></strong><span id="mode">Sample</span></div>
+          <div class="meta" id="summary"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="picker">
+          <button id="samples" class="outline" data-icon="layers" aria-expanded="false" aria-controls="sampleList">Samples <span data-icon="down"></span></button>
+          <div id="sampleList" hidden></div>
+        </div>
+        <button id="download" class="dark" data-icon="download">Download JSON</button>
+      </div>
+    </div>
+    <div id="warning" hidden></div>
+    <div class="panes">
+      <section class="panel left">
+        <div class="bar">
+          <h2 data-icon="page" id="previewTitle">Source</h2>
+          <div class="barActions">
+            <button id="boxes" aria-pressed="true" aria-label="Show bounding boxes"><span class="switch"></span>Boxes</button>
+            <span class="divider"></span>
+            <button data-icon="minus" id="minus" aria-label="Zoom out"></button>
+            <button id="zoom" aria-label="Reset zoom" title="Reset zoom">100%</button>
+            <button data-icon="plus" id="plus" aria-label="Zoom in"></button>
+          </div>
+        </div>
+        <div id="canvas" tabindex="0" aria-label="Document preview"><div id="paper"></div></div>
+        <div class="pager">
+          <button id="prev" data-icon="left" aria-label="Previous page"></button>
+          <span id="pageNo"></span>
+          <button id="next" data-icon="right" aria-label="Next page"></button>
+        </div>
+      </section>
+      <section class="panel right">
+        <div class="bar">
+          <div class="tabs">
+            <button id="elements" data-icon="layers" aria-pressed="true">Elements <span id="count"></span></button>
+            <button id="json" data-icon="braces" aria-pressed="false">JSON</button>
+          </div>
+          <button id="copy" data-icon="copy" title="Copy JSON" aria-label="Copy JSON"></button>
+        </div>
+        <div id="list" aria-label="Extracted elements"></div>
+        <pre id="code" hidden tabindex="0" aria-label="JSON result"></pre>
+      </section>
+    </div>
+    <p class="hint" id="provenance"></p>
+  </section>
+  <noscript>Enable JavaScript to run the document parser.</noscript>
+</main>
+<dialog id="about">
+  <div class="dialogTitle"><h2>How it works</h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+  <p><b>Choose a file.</b> Your browser reads it on this device. It fetches the PDF and English OCR libraries and models as needed. The app does not upload or save your document.</p>
+  <p><b>Inspect the output.</b> Click a colored box or an element for its coordinates, source and review flags. Open JSON to see the schema. Download JSON to save the full result, including embedded images.</p>
+  <p><b>Try the samples.</b> These are saved outputs from the Python parser. Your own files use a browser implementation with PDF.js, Tesseract.js and a DOCX reader. Page positions for Word files are estimates. Complex layouts, charts and tables may need review.</p>
+  <p>For the full Python pipeline, see the <a href="https://github.com/iasvenu07/document-parser#run" target="_blank" rel="noopener">FastAPI and CLI instructions ↗</a>.</p>
+</dialog>
+</body>
+</html>
