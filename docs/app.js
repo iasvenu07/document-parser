@@ -255,9 +255,9 @@ function present(file,data,sample){
   $('mode').textContent=sample?'Sample':'Browser';
   $('fileType').replaceChildren(icon('page'),result.format.toUpperCase());
   $('fileType').classList.toggle('other',result.format!=='pdf');
-  const n=result.pages.length,m=result.elements.length;
-  $('summary').textContent=n+' page'+(n===1?'':'s')+'  ·  '+m+' element'+(m===1?'':'s')+'  ·  '+result.assets.length+' assets';
-  $('count').textContent=m;
+  const count=(items,label)=>items.length+' '+label+(items.length===1?'':'s');
+  $('summary').textContent=[count(result.pages,'page'),count(result.elements,'element'),count(result.assets,'asset')].join('  ·  ');
+  $('count').textContent=result.elements.length;
   $('warning').hidden=!result.warnings.length;
   $('warning').textContent=result.warnings.map(w=>w.replaceAll('_',' ')).join(' · ');
   $('provenance').textContent=sample?'Sample output from the Python parser. Select an element to inspect its source and quality.':'Processed in your browser. Check estimated regions and OCR before using the results.';
@@ -292,7 +292,10 @@ async function run(file){
     }else data=await parseFile(file,progress,job.signal);
     if(!job.signal.aborted)present(sample?file:file.name,data,sample);
   }catch(error){
-    if(!job.signal.aborted)message(error.message || 'This document could not be read.');
+    if(!job.signal.aborted){
+      const detail=error.message || 'This document could not be read.';
+      message(result ? detail+' Showing the previous result for '+name+'.' : detail);
+    }
   }finally{
     if(controller===job){
       $('busy').hidden=true;
